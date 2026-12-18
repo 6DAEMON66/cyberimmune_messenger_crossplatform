@@ -186,6 +186,7 @@ chmod +x run_linux.sh
 
 ```text
 cyberimmune_messenger_crossplatform/
+├── .gitignore
 ├── main.py
 ├── security_demo.py
 ├── requirements.txt
@@ -199,6 +200,9 @@ cyberimmune_messenger_crossplatform/
 ├── run_linux.sh
 ├── build_windows.bat
 ├── messenger/
+│   ├── __init__.py
+│   ├── __main__.py
+│   ├── cli.py
 │   ├── core.py
 │   ├── crypto.py
 │   ├── database.py
