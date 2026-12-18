@@ -793,163 +793,162 @@
     </mxGraphModel>
   </diagram>
   <diagram id="messenger_hla_v100" name="Архитектура HLA v1.00">
-    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="1020" math="0" shadow="0">
+    <mxGraphModel dx="4380" dy="2148" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="1020" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="hla_new_title" value="Высокоуровневая архитектура мессенджера (HLA) v1.00" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=22;fontStyle=1;fontColor=#172033;" vertex="1" parent="1">
-          <mxGeometry x="35" y="18" width="1900" height="42" as="geometry" />
+        <mxCell id="hla_new_title" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=22;fontStyle=1;fontColor=#172033;" value="Высокоуровневая архитектура мессенджера (HLA) v1.00" vertex="1">
+          <mxGeometry height="42" width="1900" x="35" y="-32" as="geometry" />
         </mxCell>
-        <mxCell id="hla_new_sub" value="Основной поток передачи идёт слева направо. Проверки доступа, аудит и уведомления вынесены ниже и соединены отдельными маршрутами." style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=13;fontColor=#52606d;" vertex="1" parent="1">
-          <mxGeometry x="35" y="62" width="1900" height="38" as="geometry" />
+        <mxCell id="hla_new_sub" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;strokeColor=none;fillColor=none;fontSize=13;fontColor=#52606d;" value="Основной поток передачи идёт слева направо. Проверки доступа, аудит и уведомления вынесены ниже и соединены отдельными маршрутами." vertex="1">
+          <mxGeometry height="38" width="885" x="35" y="62" as="geometry" />
         </mxCell>
-        <mxCell id="hla_legend_red" value="Недоверенный" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;strokeWidth=1.6;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#4a1715;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="40" y="108" width="180" height="38" as="geometry" />
+        <mxCell id="hla_legend_red" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;strokeWidth=1.6;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#4a1715;fontSize=13;" value="Недоверенный" vertex="1">
+          <mxGeometry height="38" width="205" x="1140" y="62" as="geometry" />
         </mxCell>
-        <mxCell id="hla_legend_yellow" value="Повышает целостность" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;strokeWidth=1.6;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#4b3b0b;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="240" y="108" width="205" height="38" as="geometry" />
+        <mxCell id="hla_legend_yellow" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;strokeWidth=1.6;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#4b3b0b;fontSize=13;" value="Повышает целостность" vertex="1">
+          <mxGeometry height="38" width="205" x="1140" y="10" as="geometry" />
         </mxCell>
-        <mxCell id="hla_legend_green" value="Доверенный" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;strokeWidth=1.6;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#18351d;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="465" y="108" width="160" height="38" as="geometry" />
+        <mxCell id="hla_legend_green" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;strokeWidth=1.6;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#18351d;fontSize=13;" value="Доверенный" vertex="1">
+          <mxGeometry height="38" width="190" x="940" y="62" as="geometry" />
         </mxCell>
-        <mxCell id="hla_legend_blue" value="Внешний участник" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;strokeWidth=1.5;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#1f3655;fontSize=13;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="645" y="108" width="190" height="38" as="geometry" />
+        <mxCell id="hla_legend_blue" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;strokeWidth=1.5;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#1f3655;fontSize=13;fontStyle=1;" value="Внешний участник" vertex="1">
+          <mxGeometry height="38" width="190" x="940" y="10" as="geometry" />
         </mxCell>
-        <mxCell id="hla_boundary" value="ДОМЕНЫ И КОМПОНЕНТЫ СИСТЕМЫ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#8c9aa8;strokeWidth=2;dashed=1;dashPattern=8 5;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;fontSize=15;fontStyle=1;fontColor=#64748b;" vertex="1" parent="1">
-          <mxGeometry x="20" y="180" width="1735" height="665" as="geometry" />
+        <mxCell id="hla_boundary" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#8c9aa8;strokeWidth=2;dashed=1;dashPattern=8 5;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;fontSize=15;fontStyle=1;fontColor=#64748b;" value="ДОМЕНЫ И КОМПОНЕНТЫ СИСТЕМЫ" vertex="1">
+          <mxGeometry height="645" width="1735" x="30" y="200" as="geometry" />
         </mxCell>
-        <mxCell id="hla_1" value="&lt;b&gt;1. Клиентский интерфейс&lt;/b&gt;&lt;br&gt;Ввод, выбор файлов, история&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Недоверенный&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;strokeWidth=1.6;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#4a1715;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="40" y="240" width="200" height="95" as="geometry" />
+        <mxCell id="hla_1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;strokeWidth=1.6;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#4a1715;fontSize=13;" value="&lt;b&gt;1. Клиентский интерфейс&lt;/b&gt;&lt;br&gt;Ввод, выбор файлов, история&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Недоверенный&lt;/span&gt;" vertex="1">
+          <mxGeometry height="95" width="200" x="-150" y="280" as="geometry" />
         </mxCell>
-        <mxCell id="hla_2" value="&lt;b&gt;2. Доверенный ввод и подпись&lt;/b&gt;&lt;br&gt;Формирование и подпись пакета&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Доверенный&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;strokeWidth=1.6;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#18351d;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="285" y="240" width="200" height="95" as="geometry" />
+        <mxCell id="hla_2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;strokeWidth=1.6;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#18351d;fontSize=13;" value="&lt;b&gt;2. Доверенный ввод и подпись&lt;/b&gt;&lt;br&gt;Формирование и подпись пакета&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Доверенный&lt;/span&gt;" vertex="1">
+          <mxGeometry height="95" width="200" x="300" y="280" as="geometry" />
         </mxCell>
-        <mxCell id="hla_12" value="&lt;b&gt;12. Монитор безопасности&lt;/b&gt;&lt;br&gt;Разрешённые вызовы · Default Deny&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Доверенный&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;strokeWidth=1.6;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#18351d;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="530" y="240" width="200" height="95" as="geometry" />
+        <mxCell id="hla_12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;strokeWidth=1.6;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#18351d;fontSize=13;" value="&lt;b&gt;12. Монитор безопасности&lt;/b&gt;&lt;br&gt;Разрешённые вызовы · Default Deny&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Доверенный&lt;/span&gt;" vertex="1">
+          <mxGeometry height="95" width="200" x="538" y="280" as="geometry" />
         </mxCell>
-        <mxCell id="hla_3" value="&lt;b&gt;3. Сервер сообщений&lt;/b&gt;&lt;br&gt;Маршрутизация по chat_id&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Недоверенный&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;strokeWidth=1.6;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#4a1715;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="775" y="240" width="200" height="95" as="geometry" />
+        <mxCell id="hla_3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;strokeWidth=1.6;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#4a1715;fontSize=13;" value="&lt;b&gt;3. Сервер сообщений&lt;/b&gt;&lt;br&gt;Маршрутизация по chat_id&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Недоверенный&lt;/span&gt;" vertex="1">
+          <mxGeometry height="95" width="200" x="779" y="280" as="geometry" />
         </mxCell>
-        <mxCell id="hla_4" value="&lt;b&gt;4. Хранилище сообщений и файлов&lt;/b&gt;&lt;br&gt;Зашифрованные данные&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Недоверенное&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;strokeWidth=1.6;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#4a1715;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="1020" y="240" width="200" height="95" as="geometry" />
+        <mxCell id="hla_4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;strokeWidth=1.6;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#4a1715;fontSize=13;" value="&lt;b&gt;4. Хранилище сообщений и файлов&lt;/b&gt;&lt;br&gt;Зашифрованные данные&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Недоверенное&lt;/span&gt;" vertex="1">
+          <mxGeometry height="95" width="200" x="1020" y="280" as="geometry" />
         </mxCell>
-        <mxCell id="hla_5" value="&lt;b&gt;5. Контроль подписи и доступа&lt;/b&gt;&lt;br&gt;Подпись, хэш, членство, блокировка&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Повышает целостность&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;strokeWidth=1.6;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#4b3b0b;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="1265" y="240" width="200" height="95" as="geometry" />
+        <mxCell id="hla_5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;strokeWidth=1.6;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#4b3b0b;fontSize=13;" value="&lt;b&gt;5. Контроль подписи и доступа&lt;/b&gt;&lt;br&gt;Подпись, хэш, членство, блокировка&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Повышает целостность&lt;/span&gt;" vertex="1">
+          <mxGeometry height="95" width="200" x="1265" y="280" as="geometry" />
         </mxCell>
-        <mxCell id="hla_11" value="&lt;b&gt;11. Доверенный вывод&lt;/b&gt;&lt;br&gt;Показ только проверенных данных&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Доверенный&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;strokeWidth=1.6;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#18351d;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="1510" y="240" width="200" height="95" as="geometry" />
+        <mxCell id="hla_11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;strokeWidth=1.6;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#18351d;fontSize=13;" value="&lt;b&gt;11. Доверенный вывод&lt;/b&gt;&lt;br&gt;Показ только проверенных данных&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Доверенный&lt;/span&gt;" vertex="1">
+          <mxGeometry height="95" width="200" x="1510" y="280" as="geometry" />
         </mxCell>
-        <mxCell id="hla_recipient" value="Получатель&lt;br&gt;&lt;b&gt;Bob&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;strokeWidth=1.5;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#1f3655;fontSize=13;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="1810" y="245" width="150" height="80" as="geometry" />
+        <mxCell id="hla_recipient" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;strokeWidth=1.5;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#1f3655;fontSize=13;fontStyle=1;" value="Получатель&lt;br&gt;&lt;b&gt;Bob&lt;/b&gt;" vertex="1">
+          <mxGeometry height="80" width="150" x="1980" y="270" as="geometry" />
         </mxCell>
-        <mxCell id="hla_7" value="&lt;b&gt;7. Панель администратора&lt;/b&gt;&lt;br&gt;Роли, учётные записи, блокировки&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Недоверенная&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;strokeWidth=1.6;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#4a1715;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="40" y="600" width="200" height="100" as="geometry" />
+        <mxCell id="hla_7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;strokeWidth=1.6;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#4a1715;fontSize=13;" value="&lt;b&gt;7. Панель администратора&lt;/b&gt;&lt;br&gt;Роли, учётные записи, блокировки&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Недоверенная&lt;/span&gt;" vertex="1">
+          <mxGeometry height="100" width="200" x="40" y="600" as="geometry" />
         </mxCell>
-        <mxCell id="hla_8" value="&lt;b&gt;8. Шифрование ПДн&lt;/b&gt;&lt;br&gt;Профильные данные и права выдачи&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Повышает целостность&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;strokeWidth=1.6;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#4b3b0b;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="285" y="600" width="200" height="100" as="geometry" />
+        <mxCell id="hla_8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;strokeWidth=1.6;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#4b3b0b;fontSize=13;" value="&lt;b&gt;8. Шифрование ПДн&lt;/b&gt;&lt;br&gt;Профильные данные и права выдачи&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Повышает целостность&lt;/span&gt;" vertex="1">
+          <mxGeometry height="100" width="200" x="285" y="600" as="geometry" />
         </mxCell>
-        <mxCell id="hla_9" value="&lt;b&gt;9. БД&lt;/b&gt;&lt;br&gt;Пользователи, чаты, участники, метаданные&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Недоверенная&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;strokeWidth=1.6;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#4a1715;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="530" y="600" width="200" height="100" as="geometry" />
+        <mxCell id="hla_9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;strokeWidth=1.6;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#4a1715;fontSize=13;" value="&lt;b&gt;9. БД&lt;/b&gt;&lt;br&gt;Пользователи, чаты, участники, метаданные&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Недоверенная&lt;/span&gt;" vertex="1">
+          <mxGeometry height="100" width="200" x="530" y="600" as="geometry" />
         </mxCell>
-        <mxCell id="hla_10" value="&lt;b&gt;10. Журнал событий&lt;/b&gt;&lt;br&gt;HMAC-цепочка событий&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Доверенный&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;strokeWidth=1.6;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#18351d;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="775" y="600" width="200" height="100" as="geometry" />
+        <mxCell id="hla_10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;strokeWidth=1.6;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#18351d;fontSize=13;" value="&lt;b&gt;10. Журнал событий&lt;/b&gt;&lt;br&gt;HMAC-цепочка событий&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Доверенный&lt;/span&gt;" vertex="1">
+          <mxGeometry height="100" width="200" x="775" y="600" as="geometry" />
         </mxCell>
-        <mxCell id="hla_6" value="&lt;b&gt;6. Сервис уведомлений&lt;/b&gt;&lt;br&gt;Событие и число новых сообщений&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Недоверенный&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;strokeWidth=1.6;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#4a1715;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="1020" y="600" width="200" height="100" as="geometry" />
+        <mxCell id="hla_6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=8;strokeWidth=1.6;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#4a1715;fontSize=13;" value="&lt;b&gt;6. Сервис уведомлений&lt;/b&gt;&lt;br&gt;Событие и число новых сообщений&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Недоверенный&lt;/span&gt;" vertex="1">
+          <mxGeometry height="100" width="200" x="1020" y="600" as="geometry" />
         </mxCell>
-        <mxCell id="hla_e1" value="подтверждённый текст / файл" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=2;fontSize=12;fontColor=#263238;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="hla_1" target="hla_2">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="0" y="-80" as="offset" />
+        <mxCell id="hla_e1" edge="1" parent="1" source="hla_1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=2;fontSize=12;fontColor=#263238;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="hla_2" value="подтверждённый текст / файл">
+          <mxGeometry relative="1" x="-0.1111" y="57" as="geometry">
+            <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="hla_e2" value="зашифрованный пакет + подпись" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=2;fontSize=12;fontColor=#263238;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="hla_2" target="hla_12">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="0" y="-80" as="offset" />
+        <mxCell id="hla_e2" edge="1" parent="1" source="hla_2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=2;fontSize=12;fontColor=#263238;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="hla_12" value="зашифрованный пакет + подпись">
+          <mxGeometry relative="1" x="0.1111" y="57" as="geometry">
+            <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="hla_e3" value="разрешённый запрос" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=2;fontSize=12;fontColor=#263238;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="hla_12" target="hla_3">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="0" y="-80" as="offset" />
+        <mxCell id="hla_e3" edge="1" parent="1" source="hla_12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=2;fontSize=12;fontColor=#263238;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="hla_3" value="разрешённый запрос">
+          <mxGeometry relative="1" x="0.3333" y="57" as="geometry">
+            <mxPoint y="-1" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="hla_e4" value="сохранение и получение" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=2;fontSize=12;fontColor=#263238;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="hla_3" target="hla_4">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="0" y="-80" as="offset" />
+        <mxCell id="hla_e4" edge="1" parent="1" source="hla_3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=2;fontSize=12;fontColor=#263238;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="hla_4" value="сохранение и получение">
+          <mxGeometry relative="1" x="0.1111" y="57" as="geometry">
+            <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="hla_e5" value="пакет на проверку" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=2;fontSize=12;fontColor=#263238;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="hla_4" target="hla_5">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="0" y="-80" as="offset" />
+        <mxCell id="hla_e5" edge="1" parent="1" source="hla_4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=2;fontSize=12;fontColor=#263238;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="hla_5" value="пакет на проверку">
+          <mxGeometry relative="1" x="-0.1111" y="57" as="geometry">
+            <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="hla_e6" value="проверенное содержимое" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=2;fontSize=12;fontColor=#263238;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="hla_5" target="hla_11">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="0" y="-80" as="offset" />
+        <mxCell id="hla_e6" edge="1" parent="1" source="hla_5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=2;fontSize=12;fontColor=#263238;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="hla_11" value="проверенное содержимое">
+          <mxGeometry relative="1" x="-0.3333" y="57" as="geometry">
+            <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="hla_e7" value="показ / открытие" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=2;fontSize=12;fontColor=#263238;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#4b79a1;" edge="1" parent="1" source="hla_11" target="hla_recipient">
+        <mxCell id="hla_e7" edge="1" parent="1" source="hla_11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=2;fontSize=12;fontColor=#263238;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#4b79a1;" target="hla_recipient" value="показ / открытие">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="0" y="-15" as="offset" />
+            <mxPoint y="-15" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="hla_e_guard_db" value="статус · участники · история" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=2;fontSize=12;fontColor=#263238;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="hla_5" target="hla_9">
-          <mxGeometry relative="1" as="geometry">
+        <mxCell id="hla_e_guard_db" edge="1" parent="1" source="hla_5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=2;fontSize=12;fontColor=#263238;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="hla_9" value="статус · участники · история">
+          <mxGeometry relative="1" x="0.01" as="geometry">
+            <mxPoint as="offset" />
             <Array as="points">
               <mxPoint x="1365" y="405" />
               <mxPoint x="630" y="405" />
             </Array>
-            <mxPoint x="0" y="-14" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="hla_e_guard_journal" value="принято / отказано" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=2;fontSize=12;fontColor=#263238;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=0.7;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="hla_5" target="hla_10">
+        <mxCell id="hla_e_guard_journal" edge="1" parent="1" source="hla_5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=2;fontSize=12;fontColor=#263238;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=0.7;exitY=1;entryX=0.5;entryY=0;" target="hla_10" value="принято / отказано">
           <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-14" as="offset" />
             <Array as="points">
               <mxPoint x="1405" y="455" />
               <mxPoint x="875" y="455" />
             </Array>
-            <mxPoint x="0" y="-14" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="hla_e_guard_notify" value="событие без содержимого" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=2;fontSize=12;fontColor=#263238;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=0.9;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="hla_5" target="hla_6">
+        <mxCell id="hla_e_guard_notify" edge="1" parent="1" source="hla_5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=2;fontSize=12;fontColor=#263238;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=0.9;exitY=1;entryX=0.5;entryY=0;" target="hla_6" value="событие без содержимого">
           <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-14" as="offset" />
             <Array as="points">
               <mxPoint x="1445" y="505" />
               <mxPoint x="1120" y="505" />
             </Array>
-            <mxPoint x="0" y="-14" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="hla_e_pii_db" value="шифрование профильных данных" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=2;fontSize=12;fontColor=#263238;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=0.5;exitY=1;entryX=0.5;entryY=1;strokeColor=#9c7a19;" edge="1" parent="1" source="hla_8" target="hla_9">
+        <mxCell id="hla_e_pii_db" edge="1" parent="1" source="hla_8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=2;fontSize=12;fontColor=#263238;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=0.5;exitY=1;entryX=0.5;entryY=1;strokeColor=#9c7a19;" target="hla_9" value="шифрование профильных данных">
           <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-14" as="offset" />
             <Array as="points">
               <mxPoint x="385" y="760" />
               <mxPoint x="630" y="760" />
             </Array>
-            <mxPoint x="0" y="-14" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="hla_e_admin_monitor" value="команда администратора" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=2;fontSize=12;fontColor=#263238;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=0.5;exitY=0;entryX=0.5;entryY=0;strokeColor=#6c8ebf;" edge="1" parent="1" source="hla_7" target="hla_12">
-          <mxGeometry relative="1" as="geometry">
+        <mxCell id="hla_e_admin_monitor" edge="1" parent="1" source="hla_7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=2;fontSize=12;fontColor=#263238;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=0;exitY=0.5;entryX=0.5;entryY=0;strokeColor=#6c8ebf;exitDx=0;exitDy=0;" target="hla_12" value="команда администратора">
+          <mxGeometry relative="1" x="0.3059" as="geometry">
+            <mxPoint as="offset" />
             <Array as="points">
-              <mxPoint x="140" y="535" />
-              <mxPoint x="20" y="535" />
-              <mxPoint x="20" y="150" />
-              <mxPoint x="630" y="150" />
+              <mxPoint x="10" y="650" />
+              <mxPoint x="10" y="150" />
+              <mxPoint x="638" y="150" />
             </Array>
-            <mxPoint x="0" y="20" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="hla_e_notify_client" value="счётчик непрочитанных" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=2;fontSize=12;fontColor=#263238;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=0.5;exitY=0;entryX=0.5;entryY=1;strokeColor=#6c8ebf;" edge="1" parent="1" source="hla_6" target="hla_1">
+        <mxCell id="hla_e_notify_client" edge="1" parent="1" source="hla_6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#374151;strokeWidth=2;fontSize=12;fontColor=#263238;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;exitX=0.5;exitY=0;entryX=0.5;entryY=1;strokeColor=#6c8ebf;" target="hla_1" value="счётчик непрочитанных">
           <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-14" as="offset" />
             <Array as="points">
               <mxPoint x="1120" y="550" />
               <mxPoint x="140" y="550" />
             </Array>
-            <mxPoint x="0" y="-14" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="hla_note" value="&lt;b&gt;Как читать схему.&lt;/b&gt; Основной путь сообщения: 1 → 2 → 12 → 3 → 4 → 5 → 11. Компонент 5 обращается к БД для проверки статуса и членства, фиксирует результат в журнале и передаёт сервису уведомлений только событие без текста и вложения. Компоненты 7 и 8 обслуживают отдельные административные операции и профильные данные, а не содержимое переписки." style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=10;strokeColor=#c9a227;fillColor=#fff8dc;fontColor=#5b4b17;fontSize=13;" vertex="1" parent="1">
-          <mxGeometry x="40" y="875" width="1920" height="105" as="geometry" />
+        <mxCell id="hla_note" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=10;strokeColor=#c9a227;fillColor=#fff8dc;fontColor=#5b4b17;fontSize=13;" value="&lt;b&gt;Как читать схему.&lt;/b&gt; Основной путь сообщения: 1 → 2 → 12 → 3 → 4 → 5 → 11. Компонент 5 обращается к БД для проверки статуса и членства, фиксирует результат в журнале и передаёт сервису уведомлений только событие без текста и вложения. Компоненты 7 и 8 обслуживают отдельные административные операции и профильные данные, а не содержимое переписки." vertex="1">
+          <mxGeometry height="105" width="1920" x="35" y="1040" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
