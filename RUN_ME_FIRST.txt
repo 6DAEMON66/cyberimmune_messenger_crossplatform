@@ -1,0 +1,28 @@
+КАК ЗАПУСТИТЬ
+
+WINDOWS 10/11:
+1. Установи Python 3.10+ с python.org и включи Add python.exe to PATH.
+2. Распакуй архив в обычную папку.
+3. Запусти run_windows.bat.
+
+macOS (MacBook M1/M2/M3/M4):
+1. Установи Python 3.10+ для macOS.
+2. Проверь Tkinter командой: python3 -m tkinter
+3. В Terminal открой папку проекта и выполни:
+   chmod +x run_macos.command
+   ./run_macos.command
+
+LINUX:
+1. Установи Python 3.10+, venv и Tkinter.
+2. В терминале из папки проекта выполни:
+   chmod +x run_linux.sh
+   ./run_linux.sh
+
+ПРОВЕРКА:
+python -m unittest discover -s tests -v
+python security_demo.py
+
+СБОРКА EXE НА WINDOWS:
+build_windows.bat
+
+ВАЖНО: это локальный учебный прототип. Он не передаёт сообщения по сети и не использует камеру/микрофон. Не теряй мастер-пароль и резервную копию всего каталога данных.

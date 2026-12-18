@@ -1,0 +1,31 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+vault.json
+journal.jsonl
+attachments/
+temp/
+build/
+dist/
+*.spec.bak
+.pytest_cache/
+.coverage
+
+# PyInstaller
+*.spec
+
+# Local release archives
+*.zip
+*.rar
+*.exe
+
+# Operating systems
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python packaging
+*.egg-info/
