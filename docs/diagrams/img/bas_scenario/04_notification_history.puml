@@ -1,0 +1,50 @@
+@startuml
+title Базовый сценарий 4. Уведомление и просмотр истории
+' Компактная sequence-диаграмма в стиле исходного примера.
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+<style>
+sequenceDiagram {
+  participant {
+    Margin 0 60
+  }
+}
+</style>
+skinparam BoxPadding 8
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 48
+skinparam shadowing false
+
+autonumber
+participant "Контроль подписи\nи доступа" as Guard
+participant "Монитор безопасности" as Monitor
+participant "Сервис уведомлений" as Notify
+participant "Клиентское приложение" as Client
+database "БД" as DB
+participant "Доверенный вывод" as Output
+actor "Получатель" as Receiver
+participant "Журнал событий" as Journal
+
+group Уведомление о новом сообщении
+  Guard -> Monitor : Событие и число новых сообщений
+  Monitor -> Notify : Разрешить передачу события
+  Notify -> Client : Уведомление: N новых сообщений
+  Client -> Receiver : Показать уведомление
+end
+
+alt Пользователь выбирает «Да»
+  Receiver -> Client : Запросить просмотр истории
+  Client -> Guard : Запрос истории чата
+  Guard -> DB : Проверить статус и членство в чате
+  DB --> Guard : Права доступа и история
+  Guard -> Journal : Записать выдачу истории
+  Guard -> Output : Передать проверенные сообщения
+  Output --> Client : История для отображения
+  Client --> Receiver : Показать историю и вложения
+  Client -> DB : Обновить отметку прочтения
+else Пользователь выбирает «Нет»
+  Receiver -> Client : Закрыть уведомление
+  Client --> Receiver : Уведомление закрыто
+end
+@enduml

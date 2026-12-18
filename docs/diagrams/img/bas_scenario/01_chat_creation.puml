@@ -1,0 +1,46 @@
+@startuml
+title Базовый сценарий 1. Создание личного или группового чата
+' Компактная sequence-диаграмма в стиле исходного примера.
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+<style>
+sequenceDiagram {
+  participant {
+    Margin 0 120
+  }
+}
+</style>
+skinparam BoxPadding 8
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 48
+skinparam shadowing false
+
+autonumber
+actor "Создатель чата" as User
+participant "Клиентское приложение" as Client
+participant "Монитор безопасности" as Monitor
+participant "Контроль подписи\nи доступа" as Guard
+database "БД" as DB
+participant "Журнал событий" as Journal
+
+group Выбор типа чата и участников
+  User -> Client : Выбрать личный или групповой чат
+  Client -> Monitor : Запрос на создание чата
+  Monitor -> Guard : Разрешённый вызов
+  Guard -> DB : Проверить создателя и участников
+  DB --> Guard : Статусы учётных записей
+end
+
+alt Все участники активны
+  Guard -> DB : Создать чат и сохранить участников
+  DB --> Guard : chat_id
+  Guard -> Journal : Записать создание чата
+  Guard --> Client : chat_id и состав чата
+  Client --> User : Открыть новый чат
+else Есть заблокированный или неизвестный пользователь
+  Guard -> Journal : Записать отказ
+  Guard --> Client : Отказ в создании чата
+  Client --> User : Показать причину отказа
+end
+@enduml

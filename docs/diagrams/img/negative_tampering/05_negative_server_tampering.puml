@@ -1,0 +1,56 @@
+@startuml
+title Негативный сценарий 1. Подмена сообщения сервером
+' Компактная sequence-диаграмма в стиле исходного примера.
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+<style>
+sequenceDiagram {
+  participant {
+    Margin 0 70
+  }
+}
+</style>
+skinparam BoxPadding 8
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 48
+skinparam shadowing false
+
+autonumber
+actor "Отправитель" as Sender
+participant "Доверенный ввод\nи подпись" as Signer
+participant "Монитор безопасности" as Monitor
+participant "Сервер сообщений\n(скомпрометирован)" as Server #F8CECC
+database "Хранилище" as Store
+participant "Контроль подписи\nи доступа" as Guard
+database "БД" as DB
+participant "Журнал событий" as Journal
+actor "Получатель" as Receiver
+
+group Отправка и сохранение
+  Sender -> Signer : Подтвердить текст и chat_id
+  Signer -> Signer : Зашифровать и подписать пакет
+  Signer -> Monitor : Передать подписанный пакет
+  Monitor -> Server : Разрешённый запрос
+  Server -> Store : Сохранить исходный пакет
+end
+
+group Попытка подмены
+  Server -> Server : Изменить chat_id или метаданные
+  Store -> Guard : Передать пакет на проверку
+  Guard -> Guard : Проверить подпись и целостность
+  Guard -> DB : Сверить получателя и участников чата
+  DB --> Guard : Данные участников
+end
+
+alt Подпись или метаданные не совпадают
+  Guard -> Journal : Записать отказ
+  Guard --> Server : Отклонить сообщение
+  note right of Guard
+    Изменённый пакет не передаётся
+    доверенному выводу получателя.
+  end note
+else Проверка успешна
+  Guard --> Receiver : Передать проверенное сообщение
+end
+@enduml

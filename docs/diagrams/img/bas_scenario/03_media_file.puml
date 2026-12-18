@@ -1,0 +1,62 @@
+@startuml
+title Базовый сценарий 3. Отправка фото, видео или голосового файла
+' Компактная sequence-диаграмма в стиле исходного примера.
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+<style>
+sequenceDiagram {
+  participant {
+    Margin 0 60
+  }
+}
+</style>
+skinparam BoxPadding 8
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 48
+skinparam shadowing false
+
+autonumber
+actor "Отправитель" as Sender
+participant "Клиентское приложение" as Client
+participant "Доверенный ввод\nи подпись" as Signer
+participant "Монитор безопасности" as Monitor
+participant "Сервер сообщений" as Server
+database "Хранилище файлов" as Store
+participant "Контроль подписи\nи доступа" as Guard
+database "БД" as DB
+participant "Доверенный вывод" as Output
+participant "Проигрыватель ОС" as Player
+actor "Получатель" as Receiver
+
+group Подготовка файла
+  Sender -> Client : Выбрать подготовленный файл
+  note right of Client
+    Камера и микрофон не используются.
+    Выбирается уже существующий файл.
+  end note
+  Client -> Signer : Передать файл и chat_id
+  Signer -> Signer : Прочитать bytes и вычислить SHA-256
+  Signer -> Signer : Зашифровать файл и подписать метаданные
+  Signer -> Monitor : Передать зашифрованный пакет
+  Monitor -> Server : Разрешённая передача
+end
+
+group Сохранение и проверка
+  Server -> Store : Сохранить зашифрованное вложение
+  Store -> Guard : Передать файл и метаданные на проверку
+  Guard -> DB : Проверить статус и членство в чате
+  DB --> Guard : Данные участников и права
+  Guard -> Guard : Проверить подпись и SHA-256
+end
+
+alt Проверка успешна
+  Guard -> Output : Передать проверенное вложение
+  Output -> Output : Временно расшифровать файл
+  Output -> Player : Открыть временный файл
+  Player -> Receiver : Показать или воспроизвести файл
+else Проверка не пройдена
+  Guard -> Client : Отказать в выдаче вложения
+  Client -> Receiver : Показать ошибку проверки
+end
+@enduml

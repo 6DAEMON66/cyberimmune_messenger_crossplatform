@@ -1,0 +1,705 @@
+' Мессенджер — базовые, развёрнутый и негативные сценарии
+' Диаграммы подготовлены под согласованную архитектуру компонентов 1–12.
+' Импорт в diagrams.net: Вставка -> Дополнительно -> PlantUML.
+
+' Общие настройки последовательностей
+
+' ============================================================
+' БАЗОВЫЙ СЦЕНАРИЙ 1. Создание личного или группового чата
+' ============================================================
+@startuml base_01_chat_creation
+ skinparam shadowing false
+ skinparam sequenceMessageAlign center
+ skinparam ParticipantPadding 22
+ skinparam BoxPadding 10
+ skinparam maxMessageSize 100
+ skinparam defaultFontName Arial
+ skinparam sequence {
+   ArrowColor #374151
+   LifeLineBorderColor #9CA3AF
+   LifeLineBackgroundColor #FFFFFF
+   ParticipantBorderColor #64748B
+   ParticipantBackgroundColor #EEF2F7
+   ParticipantFontColor #1F2937
+   ParticipantFontSize 13
+   ActorBorderColor #64748B
+   ActorBackgroundColor #DBEAFE
+   ActorFontColor #1F2937
+   ActorFontSize 13
+   MessageFontColor #1F2937
+   MessageFontSize 12
+   GroupBorderColor #64748B
+   GroupBackgroundColor #F8FAFC
+ }
+ title Базовый сценарий 1. Создание личного или группового чата
+ autonumber
+ actor "Пользователь" as User
+ participant "Клиентский интерфейс\n(1)" as UI #F8CECC
+ participant "Монитор безопасности\n(12)" as Monitor #D5E8D4
+ participant "Контроль подписи\nи доступа (5)" as Guard #FFF2CC
+ database "БД\n(9)" as DB #F8CECC
+ participant "Журнал событий\n(10)" as Journal #D5E8D4
+
+ group 0. Выбор типа чата и участников
+   User -> UI : Выбрать личный или групповой чат
+   User -> UI : Указать участников и подтвердить создание
+   UI -> Monitor : Запрос на создание чата
+   Monitor -> Guard : Разрешённый вызов по политике
+ end
+
+ group 1. Проверка пользователей
+   Guard -> Monitor : Запросить сведения об учётных записях
+   Monitor -> DB : Разрешённый запрос пользователей
+   DB --> Monitor : Существование, роли и статусы
+   Monitor --> Guard : Результат проверки
+   Guard -> Guard : Проверить права создателя и активность участников
+ end
+
+ alt Все учётные записи существуют и активны
+   alt Создаётся личный чат
+     Guard -> Monitor : Создать личный чат
+     Monitor -> DB : Создать чат типа personal и двух участников
+   else Создаётся групповой чат
+     Guard -> Monitor : Создать групповой чат
+     Monitor -> DB : Создать чат типа group, участников и владельца
+   end
+   DB --> Monitor : Идентификатор созданного чата
+   Monitor --> Guard : chat_id
+   Guard -> Monitor : Зафиксировать создание чата
+   Monitor -> Journal : Записать событие в HMAC-журнал
+   Journal --> Monitor : Запись добавлена
+   Monitor --> Guard : Результат журналирования
+   Guard --> Monitor : Чат создан
+   Monitor --> UI : Успешный результат и chat_id
+   UI --> User : Открыть новый чат
+ else Есть несуществующий или заблокированный пользователь
+   Guard -> Monitor : Зафиксировать отказ
+   Monitor -> Journal : Записать отказ в HMAC-журнал
+   Journal --> Monitor : Запись добавлена
+   Monitor --> Guard : Отказ зафиксирован
+   Guard --> Monitor : Создание запрещено
+   Monitor --> UI : Ошибка: участник недоступен
+   UI --> User : Показать причину отказа
+ end
+@enduml
+
+' ============================================================
+' БАЗОВЫЙ СЦЕНАРИЙ 2. Отправка текстового сообщения
+' ============================================================
+@startuml base_02_send_text
+ skinparam shadowing false
+ skinparam sequenceMessageAlign center
+ skinparam ParticipantPadding 22
+ skinparam BoxPadding 10
+ skinparam maxMessageSize 100
+ skinparam defaultFontName Arial
+ skinparam sequence {
+   ArrowColor #374151
+   LifeLineBorderColor #9CA3AF
+   LifeLineBackgroundColor #FFFFFF
+   ParticipantBorderColor #64748B
+   ParticipantBackgroundColor #EEF2F7
+   ParticipantFontColor #1F2937
+   ParticipantFontSize 13
+   ActorBorderColor #64748B
+   ActorBackgroundColor #DBEAFE
+   ActorFontColor #1F2937
+   ActorFontSize 13
+   MessageFontColor #1F2937
+   MessageFontSize 12
+   GroupBorderColor #64748B
+   GroupBackgroundColor #F8FAFC
+ }
+ title Базовый сценарий 2. Отправка текстового сообщения
+ autonumber
+ actor "Alice\nОтправитель" as Alice
+ participant "Клиентский интерфейс\nAlice (1)" as UIA #F8CECC
+ participant "Доверенный ввод\nи подпись (2)" as Signer #D5E8D4
+ participant "Монитор безопасности\n(12)" as Monitor #D5E8D4
+ participant "Сервер сообщений\n(3)" as Server #F8CECC
+ participant "Хранилище\n(4)" as Store #F8CECC
+ participant "Контроль подписи\nи доступа (5)" as Guard #FFF2CC
+ database "БД\n(9)" as DB #F8CECC
+ participant "Журнал событий\n(10)" as Journal #D5E8D4
+ participant "Сервис уведомлений\n(6)" as Notify #F8CECC
+ participant "Доверенный вывод\n(11)" as Output #D5E8D4
+ participant "Клиентский интерфейс\nBob (1)" as UIB #F8CECC
+ actor "Bob\nПолучатель" as Bob
+
+ group 0. Ввод и подтверждение сообщения
+   Alice -> UIA : Ввести текст и выбрать чат
+   Alice -> UIA : Подтвердить отправку
+   UIA -> Signer : Подтверждённый текст и chat_id
+   activate Signer
+   Signer -> Signer : Зашифровать текст и сформировать подпись
+   Signer -> Monitor : Запрос на передачу подписанного пакета
+   Monitor -> Server : Разрешённая маршрутизация
+   deactivate Signer
+ end
+
+ group 1. Сохранение и передача на проверку
+   Server -> Store : Сохранить зашифрованное сообщение
+   Store --> Server : Идентификатор сохранённой записи
+   Server -> Monitor : Запрос на доставку сообщения
+   Monitor -> Guard : Разрешённая передача пакета на проверку
+   Guard -> Monitor : Получить данные сообщения
+   Monitor -> Store : Разрешённое чтение пакета
+   Store --> Monitor : Зашифрованный пакет и метаданные
+   Monitor --> Guard : Данные для проверки
+ end
+
+ group 2. Проверка подписи, целостности и доступа
+   Guard -> Monitor : Запросить статус отправителя и членство в чате
+   Monitor -> DB : Разрешённое чтение статуса и участников
+   DB --> Monitor : Статусы, роли и участники чата
+   Monitor --> Guard : Результат проверки доступа
+   Guard -> Guard : Проверить подпись, целостность и повторный ID
+ end
+
+ alt Пакет подлинный, целостный и доступ разрешён
+   Guard -> Monitor : Зафиксировать успешный приём
+   Monitor -> Journal : Добавить событие в HMAC-цепочку
+   Journal --> Monitor : Запись добавлена
+   Guard -> Monitor : Передать событие о новом сообщении
+   Monitor -> Notify : Только recipient_id и число новых сообщений
+   Notify -> Monitor : Запрос на push-уведомление
+   Monitor -> UIB : «Поступило N новых сообщений»
+   UIB --> Bob : Показать уведомление без содержимого
+
+   group 3. Получение и отображение сообщения
+     Bob -> UIB : Открыть чат
+     UIB -> Monitor : Запросить историю чата
+     Monitor -> Guard : Разрешённый запрос истории
+     Guard -> Monitor : Запросить статус и членство
+     Monitor -> DB : Получить права и участников
+     DB --> Monitor : Результат проверки
+     Monitor --> Guard : Статус и членство подтверждены
+     Guard -> Monitor : Получить сообщения истории
+     Monitor -> Store : Разрешённое чтение шифртекста
+     Store --> Monitor : Зашифрованные сообщения
+     Monitor --> Guard : Пакеты истории
+     Guard -> Guard : Проверить подписи и целостность сообщений
+     Guard -> Monitor : Передать проверенное содержимое
+     Monitor -> Output : Разрешённый вывод проверенных данных
+     Output --> UIB : Отображаемое сообщение
+     UIB --> Bob : Показать текст
+   end
+ else Подпись, целостность или права не прошли проверку
+   Guard -> Monitor : Отказать в доставке
+   Monitor -> Journal : Записать отказ в HMAC-журнал
+   Journal --> Monitor : Запись добавлена
+   Monitor --> UIB : Сообщение не выдано
+   UIB --> Bob : Содержимое не отображается
+ end
+@enduml
+
+' ============================================================
+' БАЗОВЫЙ СЦЕНАРИЙ 3. Отправка подготовленного медиафайла
+' ============================================================
+@startuml base_03_send_media
+ skinparam shadowing false
+ skinparam sequenceMessageAlign center
+ skinparam ParticipantPadding 22
+ skinparam BoxPadding 10
+ skinparam maxMessageSize 100
+ skinparam defaultFontName Arial
+ skinparam sequence {
+   ArrowColor #374151
+   LifeLineBorderColor #9CA3AF
+   LifeLineBackgroundColor #FFFFFF
+   ParticipantBorderColor #64748B
+   ParticipantBackgroundColor #EEF2F7
+   ParticipantFontColor #1F2937
+   ParticipantFontSize 13
+   ActorBorderColor #64748B
+   ActorBackgroundColor #DBEAFE
+   ActorFontColor #1F2937
+   ActorFontSize 13
+   MessageFontColor #1F2937
+   MessageFontSize 12
+   GroupBorderColor #64748B
+   GroupBackgroundColor #F8FAFC
+ }
+ title Базовый сценарий 3. Отправка фото, видео или голосового файла
+ autonumber
+ actor "Alice\nОтправитель" as Alice
+ participant "Клиентский интерфейс\n(1)" as UI #F8CECC
+ participant "Доверенный ввод\nи подпись (2)" as Signer #D5E8D4
+ participant "Монитор безопасности\n(12)" as Monitor #D5E8D4
+ participant "Сервер сообщений\n(3)" as Server #F8CECC
+ participant "Хранилище файлов\n(4)" as Store #F8CECC
+ participant "Контроль подписи\nи доступа (5)" as Guard #FFF2CC
+ database "БД\n(9)" as DB #F8CECC
+ participant "Журнал событий\n(10)" as Journal #D5E8D4
+ participant "Доверенный вывод\n(11)" as Output #D5E8D4
+ participant "Проигрыватель / просмотрщик ОС" as OS #DBEAFE
+ actor "Bob\nПолучатель" as Bob
+
+ group 0. Выбор подготовленного файла
+   Alice -> UI : Выбрать photo.jpg, video.mp4 или voice.mp3
+   UI -> Alice : Показать выбранный файл и его тип
+   Alice -> UI : Подтвердить отправку
+   UI -> Signer : Подтверждённые bytes, тип файла и chat_id
+ end
+
+ group 1. Подготовка защищённого вложения
+   Signer -> Signer : Прочитать файл как bytes
+   Signer -> Signer : Вычислить SHA-256 содержимого
+   Signer -> Signer : Зашифровать файл и подписать метаданные с хэшем
+   Signer -> Monitor : Передать подписанный пакет и вложение
+   Monitor -> Server : Разрешённая передача пакета
+ end
+
+ group 2. Сохранение файла и сообщения
+   Server -> Store : Сохранить зашифрованный бинарный файл
+   Store --> Server : Путь / идентификатор вложения
+   Server -> Monitor : Передать метаданные сообщения
+   Monitor -> DB : Разрешённо сохранить метаданные и ссылку на вложение
+   DB --> Monitor : Метаданные сохранены
+   Monitor -> Guard : Запросить проверку вложения перед выдачей
+ end
+
+ group 3. Проверка перед просмотром
+   Guard -> Monitor : Запросить файл и сведения о чате
+   Monitor -> Store : Разрешённо прочитать зашифрованный файл
+   Store --> Monitor : Бинарные данные
+   Monitor -> DB : Получить статус пользователя и членство в чате
+   DB --> Monitor : Статус и список участников
+   Monitor --> Guard : Файл и сведения для проверки
+   Guard -> Guard : Проверить подпись, SHA-256, участника и блокировку
+ end
+
+ alt Файл и права прошли проверку
+   Guard -> Monitor : Разрешить доверенный вывод
+   Monitor -> Output : Передать проверенный пакет
+   Output -> Output : Расшифровать во временный файл
+   Output -> OS : Открыть временный файл стандартным приложением ОС
+   OS --> Bob : Показать фото / видео или воспроизвести голос
+   Guard -> Monitor : Зафиксировать успешную выдачу
+   Monitor -> Journal : Записать событие в HMAC-журнал
+ else Файл изменён или доступ запрещён
+   Guard -> Monitor : Запретить выдачу вложения
+   Monitor -> Journal : Записать отказ в HMAC-журнал
+   Monitor --> Output : Файл не передавать
+   Output --> Bob : Вложение не открывается
+ end
+ note over Alice,OS
+   Прототип не записывает звук или видео с устройств.
+   Фото, видео и голос выбираются из подготовленных файлов.
+ end note
+@enduml
+
+' ============================================================
+' БАЗОВЫЙ СЦЕНАРИЙ 4. Уведомление и просмотр истории
+' ============================================================
+@startuml base_04_notifications_history
+ skinparam shadowing false
+ skinparam sequenceMessageAlign center
+ skinparam ParticipantPadding 22
+ skinparam BoxPadding 10
+ skinparam maxMessageSize 100
+ skinparam defaultFontName Arial
+ skinparam sequence {
+   ArrowColor #374151
+   LifeLineBorderColor #9CA3AF
+   LifeLineBackgroundColor #FFFFFF
+   ParticipantBorderColor #64748B
+   ParticipantBackgroundColor #EEF2F7
+   ParticipantFontColor #1F2937
+   ParticipantFontSize 13
+   ActorBorderColor #64748B
+   ActorBackgroundColor #DBEAFE
+   ActorFontColor #1F2937
+   ActorFontSize 13
+   MessageFontColor #1F2937
+   MessageFontSize 12
+   GroupBorderColor #64748B
+   GroupBackgroundColor #F8FAFC
+ }
+ title Базовый сценарий 4. Уведомление о новых сообщениях и просмотр истории
+ autonumber
+ participant "Контроль подписи\nи доступа (5)" as Guard #FFF2CC
+ participant "Монитор безопасности\n(12)" as Monitor #D5E8D4
+ participant "Сервис уведомлений\n(6)" as Notify #F8CECC
+ participant "Клиентский интерфейс\n(1)" as UI #F8CECC
+ actor "Получатель" as User
+ database "БД\n(9)" as DB #F8CECC
+ participant "Хранилище\n(4)" as Store #F8CECC
+ participant "Доверенный вывод\n(11)" as Output #D5E8D4
+ participant "Журнал событий\n(10)" as Journal #D5E8D4
+
+ group 0. Формирование уведомления
+   Guard -> Monitor : Передать событие о новом сообщении
+   Monitor -> Notify : Разрешить только событие и счётчик
+   Notify -> Monitor : Запросить отправку push
+   Monitor -> UI : «Поступило N новых сообщений»
+   UI --> User : Показать уведомление без текста и вложений
+ end
+
+ alt Пользователь выбирает «Да»
+   User -> UI : Открыть историю чата
+   UI -> Monitor : Запросить историю
+   Monitor -> Guard : Разрешённый запрос истории
+   Guard -> Monitor : Запросить сведения о статусе и членстве
+   Monitor -> DB : Получить статус, роль и участников
+   DB --> Monitor : Данные доступа
+   Monitor --> Guard : Результат проверки
+   Guard -> Monitor : Получить сообщения и ссылки на вложения
+   Monitor -> Store : Разрешённо прочитать историю
+   Store --> Monitor : Зашифрованные сообщения и вложения
+   Monitor --> Guard : Данные для проверки
+   Guard -> Guard : Проверить подписи и целостность каждого сообщения
+   Guard -> Monitor : Передать проверенное содержимое
+   Monitor -> Output : Разрешённый вывод
+   Output --> UI : Проверенная история
+   UI --> User : Показать сообщения и вложения
+   UI -> Monitor : Обновить last_read_message_id
+   Monitor -> DB : Сохранить отметку прочтения
+   DB --> Monitor : Отметка обновлена
+   Monitor -> Journal : Записать событие просмотра
+ else Пользователь выбирает «Нет»
+   User -> UI : Оставить уведомление без просмотра
+   UI --> User : История не открывается
+   note over UI,DB
+     last_read_message_id не меняется.
+     При следующем обращении счётчик будет рассчитан заново.
+   end note
+ end
+@enduml
+
+' ============================================================
+' РАЗВЁРНУТЫЙ СЦЕНАРИЙ. Полная цепочка с компонентами проверки
+' ============================================================
+@startuml detailed_01_end_to_end
+ skinparam shadowing false
+ skinparam sequenceMessageAlign center
+ skinparam ParticipantPadding 22
+ skinparam BoxPadding 10
+ skinparam maxMessageSize 100
+ skinparam defaultFontName Arial
+ skinparam sequence {
+   ArrowColor #374151
+   LifeLineBorderColor #9CA3AF
+   LifeLineBackgroundColor #FFFFFF
+   ParticipantBorderColor #64748B
+   ParticipantBackgroundColor #EEF2F7
+   ParticipantFontColor #1F2937
+   ParticipantFontSize 13
+   ActorBorderColor #64748B
+   ActorBackgroundColor #DBEAFE
+   ActorFontColor #1F2937
+   ActorFontSize 13
+   MessageFontColor #1F2937
+   MessageFontSize 12
+   GroupBorderColor #64748B
+   GroupBackgroundColor #F8FAFC
+ }
+ title Развёрнутый сценарий. Отправка и получение сообщения или вложения
+ autonumber
+ actor "Alice\nОтправитель" as Alice
+ participant "Клиентский интерфейс\n(1)" as UIA #F8CECC
+ participant "Доверенный ввод\nи подпись (2)" as Signer #D5E8D4
+ participant "Монитор безопасности\n(12)" as Monitor #D5E8D4
+ participant "Сервер сообщений\n(3)" as Server #F8CECC
+ participant "Хранилище\n(4)" as Store #F8CECC
+ participant "Контроль подписи\nи доступа (5)" as Guard #FFF2CC
+ database "БД\n(9)" as DB #F8CECC
+ participant "Журнал событий\n(10)" as Journal #D5E8D4
+ participant "Сервис уведомлений\n(6)" as Notify #F8CECC
+ participant "Доверенный вывод\n(11)" as Output #D5E8D4
+ participant "Клиентский интерфейс\nBob (1)" as UIB #F8CECC
+ actor "Bob\nПолучатель" as Bob
+
+ group 0. Подготовка сообщения
+   Alice -> UIA : Ввести текст или выбрать подготовленный файл
+   Alice -> UIA : Подтвердить отправку
+   UIA -> Signer : Подтверждённое содержимое и chat_id
+   Signer -> Signer : Для файла: bytes и SHA-256
+   Signer -> Signer : Шифрование и подпись пакета
+ end
+
+ group 1. Передача и сохранение
+   Signer -> Monitor : Запрос передачи подписанного пакета
+   Monitor -> Server : Разрешённый вызов
+   Server -> Store : Сохранить шифртекст и зашифрованное вложение
+   Store --> Server : Идентификатор сохранённой записи
+   Server -> Monitor : Передать пакет на доставку
+   Monitor -> Guard : Разрешённый вызов проверки
+ end
+
+ group 2. Проверка подлинности и доступа
+   Guard -> Monitor : Получить сохранённый пакет
+   Monitor -> Store : Разрешённое чтение
+   Store --> Monitor : Шифртекст и вложение
+   Monitor --> Guard : Пакет
+   Guard -> Monitor : Получить сведения о чате и пользователях
+   Monitor -> DB : Разрешённое чтение метаданных
+   DB --> Monitor : Участники, статусы, роли, отметки прочтения
+   Monitor --> Guard : Метаданные
+   Guard -> Guard : Проверить подпись, хэш, членство, блокировку и повторный ID
+ end
+
+ alt Проверка успешна
+   Guard -> Monitor : Зафиксировать успешный приём
+   Monitor -> Journal : Записать событие в HMAC-цепочку
+   Guard -> Monitor : Передать событие о новом сообщении
+   Monitor -> Notify : Только событие и количество новых сообщений
+   Notify -> Monitor : Запрос push-уведомления
+   Monitor -> UIB : Уведомление «N новых сообщений»
+   Bob -> UIB : Открыть чат
+   UIB -> Monitor : Запросить историю
+   Monitor -> Guard : Повторная проверка доступа
+   Guard -> Monitor : Доступ разрешён
+   Monitor -> Output : Передать проверенное содержимое
+   Output --> UIB : Текст либо временный расшифрованный файл
+   UIB --> Bob : Показать сообщение / открыть вложение
+ else Проверка не пройдена
+   Guard -> Monitor : Запретить выдачу
+   Monitor -> Journal : Записать отказ
+   Monitor --> UIB : Содержимое не выдавать
+   UIB --> Bob : Данные не отображаются
+ end
+
+ note over Alice,Bob
+   Компонент 7 (панель администратора) используется для управления учётными записями,
+   ролями и блокировками. Компонент 8 (шифрование ПДн) защищает профильные данные.
+   Они относятся к отдельным операциям и не являются звеньями передачи сообщения.
+ end note
+@enduml
+
+' ============================================================
+' НЕГАТИВНЫЙ СЦЕНАРИЙ 1. Подмена сервером
+' ============================================================
+@startuml negative_01_server_tampering
+ skinparam shadowing false
+ skinparam sequenceMessageAlign center
+ skinparam ParticipantPadding 22
+ skinparam BoxPadding 10
+ skinparam maxMessageSize 100
+ skinparam defaultFontName Arial
+ skinparam sequence {
+   ArrowColor #374151
+   LifeLineBorderColor #9CA3AF
+   LifeLineBackgroundColor #FFFFFF
+   ParticipantBorderColor #64748B
+   ParticipantBackgroundColor #EEF2F7
+   ParticipantFontColor #1F2937
+   ParticipantFontSize 13
+   ActorBorderColor #64748B
+   ActorBackgroundColor #DBEAFE
+   ActorFontColor #1F2937
+   ActorFontSize 13
+   MessageFontColor #1F2937
+   MessageFontSize 12
+   GroupBorderColor #64748B
+   GroupBackgroundColor #F8FAFC
+ }
+ title Негативный сценарий 1. Подмена сообщения на сервере
+ autonumber
+ actor "Alice\nОтправитель" as Alice
+ participant "Клиентский интерфейс\n(1)" as UI #F8CECC
+ participant "Доверенный ввод\nи подпись (2)" as Signer #D5E8D4
+ participant "Монитор безопасности\n(12)" as Monitor #D5E8D4
+ participant "Скомпрометированный\nсервер сообщений (3)" as Server #F8CECC
+ participant "Хранилище\n(4)" as Store #F8CECC
+ participant "Контроль подписи\nи доступа (5)" as Guard #FFF2CC
+ database "БД\n(9)" as DB #F8CECC
+ participant "Журнал событий\n(10)" as Journal #D5E8D4
+ actor "Bob\nПолучатель" as Bob
+
+ group 0. Отправка исходного пакета
+   Alice -> UI : Ввести и подтвердить сообщение
+   UI -> Signer : Подтверждённый текст и chat_id
+   Signer -> Signer : Зашифровать и подписать пакет
+   Signer -> Monitor : Передать подписанный пакет
+   Monitor -> Server : Разрешённая маршрутизация
+   Server -> Store : Сохранить исходный пакет
+   Store --> Server : Запись сохранена
+ end
+
+ group 1. Попытка подмены
+   Server -> Server : Изменить chat_id или метаданные сообщения
+   Server -> Monitor : Передать изменённый пакет на доставку
+   Monitor -> Guard : Разрешённая передача на проверку
+   Guard -> Monitor : Получить пакет и метаданные
+   Monitor -> Store : Прочитать сохранённый пакет
+   Store --> Monitor : Данные для проверки
+   Monitor --> Guard : Изменённый пакет
+   Guard -> Monitor : Запросить участников и статусы
+   Monitor -> DB : Проверить членство и активность
+   DB --> Monitor : Данные участников и статусов
+   Monitor --> Guard : Результат
+   Guard -> Guard : Проверить подпись и целостность метаданных
+ end
+
+ alt Подпись не совпадает с полученными данными
+   Guard -> Monitor : Отклонить пакет
+   Monitor -> Journal : Записать отказ в HMAC-журнал
+   Journal --> Monitor : Отказ зафиксирован
+   Monitor --> Bob : Доставка запрещена
+   note over Guard,Bob
+     Изменённое сообщение не передаётся доверенному выводу
+     и не отображается получателю.
+   end note
+ else Нарушитель удалил запись вместо подмены
+   Guard -> Monitor : Запросить отсутствующую запись
+   Monitor -> Journal : Зафиксировать ошибку получения
+   note over Guard,Store
+     Удаление может сделать историю недоступной.
+     Это затрагивает сохранность/доступность (ЦБ №5),
+     но не является успешной проверкой подписи.
+   end note
+ end
+@enduml
+
+' ============================================================
+' НЕГАТИВНЫЙ СЦЕНАРИЙ 2. Подмена файла в хранилище
+' ============================================================
+@startuml negative_02_storage_tampering
+ skinparam shadowing false
+ skinparam sequenceMessageAlign center
+ skinparam ParticipantPadding 22
+ skinparam BoxPadding 10
+ skinparam maxMessageSize 100
+ skinparam defaultFontName Arial
+ skinparam sequence {
+   ArrowColor #374151
+   LifeLineBorderColor #9CA3AF
+   LifeLineBackgroundColor #FFFFFF
+   ParticipantBorderColor #64748B
+   ParticipantBackgroundColor #EEF2F7
+   ParticipantFontColor #1F2937
+   ParticipantFontSize 13
+   ActorBorderColor #64748B
+   ActorBackgroundColor #DBEAFE
+   ActorFontColor #1F2937
+   ActorFontSize 13
+   MessageFontColor #1F2937
+   MessageFontSize 12
+   GroupBorderColor #64748B
+   GroupBackgroundColor #F8FAFC
+ }
+ title Негативный сценарий 2. Подмена вложения в хранилище
+ autonumber
+ actor "Alice\nОтправитель" as Alice
+ participant "Клиентский интерфейс\n(1)" as UI #F8CECC
+ participant "Доверенный ввод\nи подпись (2)" as Signer #D5E8D4
+ participant "Монитор безопасности\n(12)" as Monitor #D5E8D4
+ participant "Сервер сообщений\n(3)" as Server #F8CECC
+ participant "Хранилище файлов\n(4)" as Store #F8CECC
+ participant "Контроль подписи\nи доступа (5)" as Guard #FFF2CC
+ database "БД\n(9)" as DB #F8CECC
+ participant "Журнал событий\n(10)" as Journal #D5E8D4
+ participant "Доверенный вывод\n(11)" as Output #D5E8D4
+ actor "Bob\nПолучатель" as Bob
+
+ group 0. Защищённое сохранение вложения
+   Alice -> UI : Выбрать подготовленный фото-, видео- или голосовой файл
+   Alice -> UI : Подтвердить отправку
+   UI -> Signer : Передать bytes и chat_id
+   Signer -> Signer : Вычислить SHA-256, зашифровать файл и подписать метаданные
+   Signer -> Monitor : Передать защищённый пакет
+   Monitor -> Server : Разрешённый вызов
+   Server -> Store : Сохранить зашифрованный файл
+   Store --> Server : Идентификатор вложения
+ end
+
+ group 1. Подмена данных в хранилище
+   Store -> Store : Нарушитель изменяет байты файла
+   Bob -> Monitor : Запросить вложение из истории
+   Monitor -> Guard : Разрешённый запрос проверки
+   Guard -> Monitor : Получить файл и метаданные
+   Monitor -> Store : Прочитать вложение
+   Store --> Monitor : Изменённые байты
+   Monitor --> Guard : Файл для проверки
+   Guard -> Monitor : Получить подписанный хэш и метаданные
+   Monitor -> DB : Разрешённо прочитать метаданные сообщения
+   DB --> Monitor : Подписанный хэш и данные вложения
+   Monitor --> Guard : Данные для проверки
+   Guard -> Guard : Пересчитать SHA-256 и сравнить подпись
+ end
+
+ alt Хэш или подпись не совпадают
+   Guard -> Monitor : Отклонить вложение
+   Monitor -> Journal : Записать отказ в HMAC-журнал
+   Monitor --> Output : Файл не передавать
+   Output --> Bob : Вложение не открывается
+ else Хэш и подпись совпадают
+   Guard -> Monitor : Разрешить доверенный вывод
+   Monitor -> Output : Передать проверенное вложение
+   Output -> Output : Расшифровать во временный файл
+   Output --> Bob : Открыть вложение стандартным приложением ОС
+ end
+ note over Store,Guard
+   Изменённый файл не должен попасть в доверенный вывод.
+   Удаление файла отдельно влияет на доступность истории (ЦБ №5).
+ end note
+@enduml
+
+' ============================================================
+' НЕГАТИВНЫЙ СЦЕНАРИЙ 3. Утечка через сервис уведомлений
+' ============================================================
+@startuml negative_03_notification_leak
+ skinparam shadowing false
+ skinparam sequenceMessageAlign center
+ skinparam ParticipantPadding 22
+ skinparam BoxPadding 10
+ skinparam maxMessageSize 100
+ skinparam defaultFontName Arial
+ skinparam sequence {
+   ArrowColor #374151
+   LifeLineBorderColor #9CA3AF
+   LifeLineBackgroundColor #FFFFFF
+   ParticipantBorderColor #64748B
+   ParticipantBackgroundColor #EEF2F7
+   ParticipantFontColor #1F2937
+   ParticipantFontSize 13
+   ActorBorderColor #64748B
+   ActorBackgroundColor #DBEAFE
+   ActorFontColor #1F2937
+   ActorFontSize 13
+   MessageFontColor #1F2937
+   MessageFontSize 12
+   GroupBorderColor #64748B
+   GroupBackgroundColor #F8FAFC
+ }
+ title Негативный сценарий 3. Попытка раскрытия переписки через уведомления
+ autonumber
+ participant "Контроль подписи\nи доступа (5)" as Guard #FFF2CC
+ participant "Монитор безопасности\n(12)" as Monitor #D5E8D4
+ participant "Скомпрометированный\nсервис уведомлений (6)" as Notify #F8CECC
+ participant "Хранилище\n(4)" as Store #F8CECC
+ database "БД\n(9)" as DB #F8CECC
+ participant "Журнал событий\n(10)" as Journal #D5E8D4
+ participant "Клиентский интерфейс\n(1)" as UI #F8CECC
+ actor "Получатель" as User
+
+ group 0. Штатное формирование уведомления
+   Guard -> Monitor : Передать событие и количество новых сообщений
+   Monitor -> Notify : Разрешить только минимальные данные уведомления
+ end
+
+ group 1. Попытка доступа к содержимому
+   Notify -> Monitor : Запросить текст сообщения и вложение
+   Monitor -> Store : Проверка политики доступа
+   Monitor --> Notify : Отказ: чтение содержимого не разрешено
+   Notify -> Monitor : Попытка отправить поддельное уведомление с текстом
+   Monitor --> Notify : Отказ: недопустимый формат и источник данных
+   Monitor -> Journal : Записать попытки нарушения политики
+   Journal --> Monitor : События зафиксированы
+ end
+
+ group 2. Доставка безопасного уведомления
+   Monitor -> Notify : Передать только событие и счётчик
+   Notify -> Monitor : Запросить push-отправку
+   Monitor -> UI : «Поступило N новых сообщений»
+   UI --> User : Показать нейтральное уведомление
+ end
+
+ note over Notify,User
+   Уведомление не содержит текст переписки,
+   фотографии, видео или голосовые файлы.
+   Просмотр содержимого выполняется отдельным запросом
+   с повторной проверкой прав и целостности.
+ end note
+@enduml

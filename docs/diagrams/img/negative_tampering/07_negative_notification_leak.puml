@@ -1,0 +1,47 @@
+@startuml
+title Негативный сценарий 3. Попытка утечки через уведомления
+' Компактная sequence-диаграмма в стиле исходного примера.
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+<style>
+sequenceDiagram {
+  participant {
+    Margin 0 30
+  }
+}
+</style>
+skinparam BoxPadding 8
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 48
+skinparam shadowing false
+
+autonumber
+participant "Контроль подписи\nи доступа" as Guard
+participant "Монитор безопасности" as Monitor
+participant "Сервис уведомлений\n(скомпрометирован)" as Notify #F8CECC
+database "БД и хранилище" as Data
+participant "Журнал событий" as Journal
+participant "Клиентское приложение" as Client
+actor "Получатель" as Receiver
+actor "Нарушитель" as Attacker
+
+group Штатное уведомление
+  Guard -> Monitor : Событие и число новых сообщений
+  Monitor -> Notify : Разрешить передачу счётчика
+  Notify -> Client : Push: N новых сообщений
+  Client -> Receiver : Показать уведомление
+end
+
+group Попытка получить содержимое переписки
+  Notify -> Monitor : Запросить текст сообщения и вложение
+  Monitor -> Monitor : Проверить политику доступа
+  Monitor --> Notify : Отказ (Default Deny)
+  Monitor -> Journal : Записать запрещённый вызов
+  note over Notify,Data
+    Сервис уведомлений не получает
+    текст сообщений и бинарные вложения.
+  end note
+  Notify -x Attacker : Попытка раскрыть содержимое
+end
+@enduml

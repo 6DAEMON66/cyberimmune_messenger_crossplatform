@@ -1,0 +1,53 @@
+@startuml
+title Базовый сценарий 2. Отправка текстового сообщения
+' Компактная sequence-диаграмма в стиле исходного примера.
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+<style>
+sequenceDiagram {
+  participant {
+    Margin 0 30
+  }
+}
+</style>
+skinparam BoxPadding 8
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 48
+skinparam shadowing false
+
+autonumber
+actor "Отправитель" as Sender
+participant "Клиентское приложение" as Client
+participant "Доверенный ввод\nи подпись" as Signer
+participant "Монитор безопасности" as Monitor
+participant "Сервер сообщений" as Server
+database "Хранилище" as Store
+participant "Контроль подписи\nи доступа" as Guard
+database "БД" as DB
+participant "Журнал событий" as Journal
+participant "Доверенный вывод" as Output
+actor "Получатель" as Receiver
+
+group Подготовка и отправка
+  Sender -> Client : Ввести текст и выбрать чат
+  Client -> Signer : Передать подтверждённый текст и chat_id
+  Signer -> Signer : Зашифровать текст и подписать пакет
+  Signer -> Monitor : Передать пакет с подписью
+  Monitor -> Server : Разрешённая маршрутизация
+end
+
+group Сохранение и проверка
+  Server -> Store : Сохранить зашифрованное сообщение
+  Store -> Guard : Передать пакет на проверку
+  Guard -> DB : Проверить статус и членство в чате
+  DB --> Guard : Данные участников и права
+  Guard -> Guard : Проверить подпись, целостность и ID
+  Guard -> Journal : Записать результат проверки
+end
+
+group Получение
+  Guard -> Output : Передать проверенное сообщение
+  Output -> Receiver : Показать текст сообщения
+end
+@enduml

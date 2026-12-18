@@ -1,0 +1,57 @@
+@startuml
+title Негативный сценарий 2. Подмена вложения в хранилище
+' Компактная sequence-диаграмма в стиле исходного примера.
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+<style>
+sequenceDiagram {
+  participant {
+    Margin 0 30
+  }
+}
+</style>
+skinparam BoxPadding 8
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+skinparam maxMessageSize 48
+skinparam shadowing false
+
+autonumber
+actor "Отправитель" as Sender
+participant "Доверенный ввод\nи подпись" as Signer
+participant "Монитор безопасности" as Monitor
+participant "Сервер сообщений" as Server
+database "Хранилище файлов\n(скомпрометировано)" as Store #F8CECC
+participant "Контроль подписи\nи доступа" as Guard
+database "БД" as DB
+participant "Журнал событий" as Journal
+participant "Доверенный вывод" as Output
+actor "Получатель" as Receiver
+
+group Сохранение вложения
+  Sender -> Signer : Подтвердить подготовленный файл
+  Signer -> Signer : Вычислить SHA-256, зашифровать и подписать
+  Signer -> Monitor : Передать подписанный пакет
+  Monitor -> Server : Разрешённая передача
+  Server -> Store : Сохранить зашифрованное вложение
+end
+
+group Попытка подмены и получение
+  Store -> Store : Нарушитель изменяет байты файла
+  Receiver -> Server : Запросить вложение
+  Server -> Store : Получить файл по ссылке
+  Store -> Guard : Передать файл и метаданные
+  Guard -> DB : Проверить права получателя
+  DB --> Guard : Доступ разрешён
+  Guard -> Guard : Сравнить хэш и проверить подпись
+end
+
+alt Хэш или подпись не совпадают
+  Guard -> Journal : Записать отказ
+  Guard --> Output : Не выдавать вложение
+  Output --> Receiver : Показать ошибку проверки файла
+else Проверка успешна
+  Guard -> Output : Передать проверенное вложение
+  Output --> Receiver : Открыть файл
+end
+@enduml
